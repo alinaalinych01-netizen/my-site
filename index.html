@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дифф. психология 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fff0f6;
+  --surface:#fff;
+  --surface2:#fff5fa;
+  --border:#f9c6de;
+  --pink:#f472b6;
+  --pink2:#ec4899;
+  --pink-light:#fce7f3;
+  --pink-soft:#fbcfe8;
+  --green:#10b981;
+  --red:#f43f5e;
+  --text:#4a1942;
+  --muted:#c084a8;
+  --gold:#f59e0b;
+}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(circle 600px at 10% 10%,rgba(244,114,182,.12),transparent),
+  radial-gradient(circle 400px at 90% 80%,rgba(251,207,232,.4),transparent),
+  radial-gradient(circle 300px at 60% 20%,rgba(253,164,175,.1),transparent);pointer-events:none;z-index:0}
+
+.page{display:none;min-height:100vh;padding:1.5rem 1rem;position:relative;z-index:1}
+.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#quiz-page.active,#lb-page.active{justify-content:flex-start}
+
+/* ── HOME ── */
+.home-wrap{text-align:center;max-width:460px;width:100%}
+.home-logo{font-size:3.5rem;margin-bottom:.5rem;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.home-title{font-size:clamp(1.4rem,5vw,1.9rem);font-weight:800;color:var(--pink2);margin-bottom:.3rem}
+.home-sub{font-size:.88rem;color:var(--muted);margin-bottom:2rem}
+
+.name-card{background:var(--surface);border:2px solid var(--pink-soft);border-radius:20px;padding:1.8rem 1.6rem;display:flex;flex-direction:column;gap:1rem;box-shadow:0 4px 24px rgba(244,114,182,.12)}
+.name-card label{font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.name-card input{padding:.85rem 1.1rem;background:var(--surface2);border:2px solid var(--border);border-radius:12px;color:var(--text);font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:600;outline:none;transition:border-color .2s}
+.name-card input:focus{border-color:var(--pink)}
+.name-card input::placeholder{color:var(--muted);font-weight:400}
+
+.mode-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem}
+.mode-opt{background:var(--surface2);border:2px solid var(--border);border-radius:14px;padding:.9rem .6rem;text-align:center;cursor:pointer;transition:all .2s}
+.mode-opt:hover,.mode-opt.on{background:var(--pink-light);border-color:var(--pink)}
+.mode-opt .me{font-size:1.5rem;margin-bottom:.3rem}
+.mode-opt .ml{font-size:.72rem;font-weight:700;color:var(--text)}
+.mode-opt .ms{font-size:.65rem;color:var(--muted);margin-top:.1rem}
+
+.big-btn{width:100%;padding:1rem;background:linear-gradient(135deg,#f472b6,#ec4899);border:none;border-radius:14px;color:#fff;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:800;cursor:pointer;transition:opacity .2s,transform .1s;letter-spacing:.02em}
+.big-btn:hover{opacity:.9}
+.big-btn:active{transform:scale(.98)}
+.ghost-btn{background:transparent;border:2px solid var(--border);color:var(--muted);border-radius:12px;padding:.6rem 1rem;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .15s}
+.ghost-btn:hover{border-color:var(--pink);color:var(--pink)}
+
+.stats-pills{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.2rem}
+.pill{background:var(--pink-light);border:1.5px solid var(--pink-soft);border-radius:12px;padding:.7rem;text-align:center}
+.pill .pn{font-size:1.3rem;font-weight:800;color:var(--pink2)}
+.pill .pl{font-size:.7rem;color:var(--muted);margin-top:.1rem}
+
+/* ── QUIZ ── */
+#quiz-page{padding:.8rem 1rem 1.5rem}
+.quiz-wrap{width:min(600px,100%);margin:0 auto;padding-top:.5rem}
+
+.quiz-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;flex-wrap:wrap;gap:.5rem}
+.player-tag{display:flex;align-items:center;gap:.5rem}
+.avi{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f9a8d4,#ec4899);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;color:#fff;flex-shrink:0}
+.player-name{font-size:.88rem;font-weight:700;color:var(--text)}
+.mode-badge{font-size:.72rem;font-weight:700;padding:.25rem .7rem;border-radius:20px;background:var(--pink-light);color:var(--pink2);border:1.5px solid var(--pink-soft)}
+.quit-btn{font-size:.76rem;padding:.3rem .8rem;border:1.5px solid var(--border);border-radius:20px;background:transparent;color:var(--muted);cursor:pointer;font-family:'Nunito',sans-serif;font-weight:600;transition:all .15s}
+.quit-btn:hover{border-color:var(--red);color:var(--red)}
+
+.score-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.score-txt{font-size:.82rem;font-weight:700;color:var(--muted)}
+.score-txt span{color:var(--pink2)}
+.q-counter{font-size:.82rem;font-weight:700;color:var(--muted)}
+
+.prog-track{height:8px;background:var(--pink-light);border-radius:6px;overflow:hidden;margin-bottom:1rem}
+.prog-fill{height:100%;background:linear-gradient(90deg,#f9a8d4,#ec4899);border-radius:6px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+
+.q-card{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:1.5rem 1.4rem;margin-bottom:1rem;box-shadow:0 2px 16px rgba(244,114,182,.08)}
+.q-label{font-size:.68rem;font-weight:800;color:var(--pink);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem;display:flex;align-items:center;gap:.4rem}
+.q-text{font-size:1rem;font-weight:700;line-height:1.65;color:var(--text)}
+
+.opts{display:flex;flex-direction:column;gap:.6rem}
+.opt{padding:.85rem 1.1rem;background:var(--surface);border:2px solid var(--border);border-radius:13px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:600;color:var(--text);text-align:left;transition:all .15s;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--pink);background:var(--pink-light)}
+.opt:disabled{cursor:default}
+.opt.correct{background:#d1fae5;border-color:var(--green);color:#065f46}
+.opt.wrong{background:#ffe4e6;border-color:var(--red);color:#881337}
+
+.fb-row{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:1.6rem;margin:.5rem 0;font-size:.9rem;font-weight:700}
+.fb-row.ok{color:var(--green)}
+.fb-row.no{color:var(--red)}
+
+.timer-track{height:4px;background:var(--pink-light);border-radius:3px;margin-top:.7rem;overflow:hidden;opacity:0;transition:opacity .2s}
+.timer-track.vis{opacity:1}
+.timer-bar{height:100%;background:linear-gradient(90deg,#f9a8d4,#f472b6);width:100%}
+.timer-bar.run{transition:width linear}
+
+/* ── RESULT ── */
+#result-page{gap:1.2rem;text-align:center}
+.result-wrap{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:2.2rem 2rem;width:min(360px,100%);display:flex;flex-direction:column;align-items:center;gap:1rem;box-shadow:0 4px 30px rgba(244,114,182,.15)}
+.result-emoji{font-size:3.5rem;animation:bounce .6s ease}
+@keyframes bounce{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.result-pct{font-size:2.2rem;font-weight:800;color:var(--pink2)}
+.result-score-txt{font-size:.85rem;color:var(--muted);font-weight:600}
+.result-msg{font-size:.95rem;color:var(--text);font-weight:600;line-height:1.5}
+.res-btns{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%}
+.res-btns button{padding:.8rem;border-radius:12px;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;cursor:pointer;transition:all .2s;letter-spacing:.01em}
+.btn-retry2{background:linear-gradient(135deg,#f472b6,#ec4899);border:none;color:#fff}
+.btn-errors2{background:transparent;border:2px solid var(--pink);color:var(--pink2)}
+.btn-errors2:hover{background:var(--pink-light)}
+.btn-home2{background:transparent;border:2px solid var(--border);color:var(--muted);grid-column:span 1}
+.btn-home2:hover{border-color:var(--text);color:var(--text)}
+.btn-lb2{background:transparent;border:2px solid var(--pink-soft);color:var(--pink2)}
+.btn-lb2:hover{background:var(--pink-light)}
+
+/* ── LEADERBOARD ── */
+#lb-page{padding:1.2rem 1rem}
+.lb-wrap{width:min(600px,100%);margin:0 auto}
+.lb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
+.lb-title{font-size:1.1rem;font-weight:800;color:var(--pink2)}
+.lb-tabs{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.lb-tab{padding:.38rem .9rem;border-radius:20px;font-size:.76rem;cursor:pointer;border:2px solid var(--border);color:var(--muted);background:transparent;font-family:'Nunito',sans-serif;font-weight:700;transition:all .15s}
+.lb-tab.on{border-color:var(--pink);color:var(--pink2);background:var(--pink-light)}
+.lb-list{display:flex;flex-direction:column;gap:.55rem}
+.lb-row{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:.7rem;background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:.85rem 1rem}
+.lb-row.me{border-color:var(--pink);background:var(--pink-light)}
+.lb-rank{font-size:.88rem;font-weight:800;color:var(--muted);text-align:center}
+.lb-rank.g{color:var(--gold)}
+.lb-rank.s{color:#94a3b8}
+.lb-rank.b{color:#d97706}
+.lb-nm{font-size:.88rem;font-weight:700;color:var(--text)}
+.lb-sub{font-size:.7rem;color:var(--muted);font-weight:600;margin-top:.1rem}
+.lb-val{font-size:.9rem;font-weight:800;color:var(--pink2)}
+.empty{color:var(--muted);font-size:.9rem;text-align:center;padding:2rem;font-weight:600}
+
+/* decorative flowers */
+.deco{position:fixed;pointer-events:none;font-size:1.5rem;opacity:.18;z-index:0;animation:spin 20s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div class="deco" style="top:5%;left:3%;animation-duration:25s">🌸</div>
+<div class="deco" style="top:15%;right:5%;animation-duration:18s;font-size:1.1rem">🌺</div>
+<div class="deco" style="bottom:10%;left:8%;animation-duration:22s;font-size:1.2rem">🌷</div>
+<div class="deco" style="bottom:20%;right:3%;animation-duration:30s">🌸</div>
+
+<!-- HOME -->
+<div id="home-page" class="page active">
+  <div class="home-wrap">
+    <div class="home-logo">🧠</div>
+    <div class="home-title">Дифференциалды психология</div>
+    <div class="home-sub">86 сұрақ · Сессияға дайындал! 🌸</div>
+
+    <div class="name-card">
+      <div>
+        <label>Атыңды жаз / Твоё имя</label>
+        <input id="name-inp" type="text" placeholder="Мысалы: Айгерім 🌸" maxlength="24" autocomplete="off">
+      </div>
+
+      <div>
+        <label style="margin-bottom:.5rem;display:block">Режим / Режим</label>
+        <div class="mode-grid">
+          <div class="mode-opt on" id="m-all" onclick="selectMode('all')">
+            <div class="me">🎯</div>
+            <div class="ml">Барлығы</div>
+            <div class="ms">86 сұрақ</div>
+          </div>
+          <div class="mode-opt" id="m-25" onclick="selectMode('25')">
+            <div class="me">⚡</div>
+            <div class="ml">25 рандом</div>
+            <div class="ms">жылдам</div>
+          </div>
+          <div class="mode-opt" id="m-err" onclick="selectMode('err')">
+            <div class="me">🔥</div>
+            <div class="ml">Қателер</div>
+            <div class="ms" id="err-count-lbl">0 қате</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-pills" id="stats-pills" style="display:none">
+        <div class="pill"><div class="pn" id="sp-best">—</div><div class="pl">Үздік нәтиже</div></div>
+        <div class="pill"><div class="pn" id="sp-attempts">0</div><div class="pl">Талпыныс</div></div>
+      </div>
+
+      <button class="big-btn" onclick="startQuiz()">Бастау! 🚀</button>
+      <button class="ghost-btn" onclick="showLb()">🏆 Рейтинг</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz-page" class="page">
+  <div class="quiz-wrap">
+    <div class="quiz-topbar">
+      <div class="player-tag">
+        <div class="avi" id="q-avi"></div>
+        <span class="player-name" id="q-pname"></span>
+      </div>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <div class="mode-badge" id="q-mode-badge">Барлығы</div>
+        <button class="quit-btn" onclick="quitQuiz()">← Шығу</button>
+      </div>
+    </div>
+
+    <div class="score-bar">
+      <div class="score-txt">✓ <span id="q-score-txt">0 / 0</span></div>
+      <div class="q-counter" id="q-counter">1 / 86</div>
+    </div>
+
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+
+    <div class="q-card">
+      <div class="q-label">💡 <span id="q-num-lbl">Сұрақ 1</span></div>
+      <div class="q-text" id="q-text"></div>
+    </div>
+
+    <div class="opts" id="opts"></div>
+    <div class="fb-row" id="fb"></div>
+    <div class="timer-track" id="timer-track"><div class="timer-bar" id="timer-bar"></div></div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result-page" class="page">
+  <div class="result-wrap">
+    <div class="result-emoji" id="res-emoji">🎉</div>
+    <div class="result-pct" id="res-pct">0%</div>
+    <div class="result-score-txt" id="res-score-txt"></div>
+    <div class="result-msg" id="res-msg"></div>
+    <div class="res-btns">
+      <button class="btn-retry2" onclick="retry()">🔄 Қайта</button>
+      <button class="btn-errors2" onclick="doErrors()">🔥 Қателер (<span id="res-err-cnt">0</span>)</button>
+      <button class="btn-home2" onclick="goHome()">🏠 Басты</button>
+      <button class="btn-lb2" onclick="showLb()">🏆 Рейтинг</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEADERBOARD -->
+<div id="lb-page" class="page">
+  <div class="lb-wrap">
+    <div class="lb-head">
+      <div class="lb-title">🏆 Рейтинг / Таблица лидеров</div>
+      <button class="ghost-btn" onclick="lbBack()">← Назад</button>
+    </div>
+    <div class="lb-tabs">
+      <button class="lb-tab on" onclick="renderLb('best')">🌟 Үздік</button>
+      <button class="lb-tab" onclick="renderLb('last')">⏱ Соңғы</button>
+      <button class="lb-tab" onclick="renderLb('attempts')">🔥 Талпыныс</button>
+    </div>
+    <div class="lb-list" id="lb-list"></div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [["Дифференциалды психологияның дербес ғылым ретінде дамуының алғышарттары:", "Психогенетика деректерін қолдану", "Статистикалық талдау әдістерін пайдалану", "Психологияға эксперименталды әдісті еңгізу"], ["И.П. Павлов бойынша жоғары жүйке жүйесінің «арнайы» типтері:", "Ойшыл", "Көркемпаз", "Аралас тип"], ["И.П. Павлов бойынша жүйке жүйесінің  қасиеттерінің бірі:", "Тепе теңдігі", "Қозғышты", "Күшті"], ["И.П. Павлов бойынша жоғары жүйке әрекетінің жалпы типтерінің қасиеттерінің бірі:", "Күшті, ұстамсыз", "Әлсіз", "Еті тірі", "Ұстамсыз"], ["И.П.Павлов бойынша жануарларға және адамға тән жоғары жүйке жүйе типтерінің  бірі:", "Әлсіз", "Күшті тепе – тең емес", "Күшті шапшаң тепе – тең"], ["Жоғары жүйке әрекетінің арнайы типтеріне тән:", "Көркемдік тип – көрнекі-бейнелі ойлау", "Ойшыл тип – абстрактылы – логикалық ойлау", "Орташа тип – аралас ойлау"], ["Жоғары жүйке әрекетінің арнайы типтері және сигналды жүйе ара қатынасы:", "Ойшыл тип – 2 сигналды жүйе көрінеді", "Көркемдік тип – 1 сигналды жүйе көрінеді", "Аралас тип – 1 және 2 сигналды жүйе көрінеді"], ["Евгеника қарастырады:", "Ата аналардың балаларына қабілеттердің тұқымқуалау арқылы берілуі (лекциядан)", "биологияның адамды генетикалық әдістермен жақсарту мүмкіншіліктерін баяндайтын саласы."], ["М. Теплов – В.Д. Небылицын мектебі жұмысының негізгі бағыттары:", "Жүйке жүйесінің қасиеттері", "Темперамент типі", "Жүйке жүйесі типі"], ["Егіздер әдісінің нұсқалары:", "Егіздер жұбының әдісі", "Байқалушы егіздер әдісі", "Контрастылық топтар әдісі"], ["Б.М. Теплов мектебі бойынша жүйке жүйесі қасиеттерінің бірі:", "Күші", "Шапшаңдығы", "Динамикалылығы"], ["Б.М. Теплов мектебі бойынша жүйке жүйесі қасиеттерінің бірі:", "Төзімділік", "Лабильділік", "Жүйке үрдісі генерациясының жеңілдігі"], ["Жүйке жүйесінің жеке қасиеттерін зерттеген:", "Небылицин В.Д.", "Русалов В.М.", "Теплов Б.М."], ["Жоғары жүйке әрекетінің арнайы типтері мен сигналды жүйе қатынас:", "Ойшыл тип – 2 сигналды жүйе көрінеді", "Көркем тип – 1 сигналды жүйе көрінеді", "Орташа тип – 1 және 2 сигналды жүйе көрінеді"], ["В.Д. Небылицын бойынша жүйке жүйесінің жалпы концепциясы", "Мидың сенсорлық аппараты құрылымының ерекшеліктері", "Жекелеген анализаторларлың функционалдылығы", "Ми қыртысының алдыңғы (маңдай) бөлігі"], ["В.Д. Небылицын темпераменттің келесі компоненттерін көрсетеді:", "Жалпы психикалық белсенділік", "Моторика", "Эмоционалдылықәсерайырмашы"], ["В.Д. Небылицын тұжырымдады:", "Жүйке жүйесінің жаңа қасиеттерінің сипаттамасы", "Факторлық талдауды енгізді", "Дифференциалды психофизиология принциптері"], ["Іс-әрекеттің индивидуалды стилінің ядросы:", "Құндылықтар жүйесі", "или", "Жүйке жүйесінің қасиеттері"], ["Қосалқы зерттеу әдісі:", "Тесттілеу", "Анкета", "Әңгімелесу"], ["Іс – әрекет субьектісі:", "Тұлға", "Сана."], ["Психология ғылымы қарастырады:", "Психологиялық ғылым адам психикасының, мінез-құлқының және психологиялық процестердің әртүрлі аспектілерін, соның ішінде жеке тұлғаны, дамуды, когнитивті процестерді, әлеуметтік мінез-құлықты, денсаулықты және психикалық бұзылуларды зерттейді.", "(что то банальное будет)"], ["Темперамент пен мінезді теңдестіру идеясын жақтаушылар:", "Кречмер Е.", "Русалов В.М.", "Выготский Л.С.", "Рубинштейн С.Л.", "Левитов Н.Д."], ["Г.Айзенк бойынша темперамент қасиеті:", "Интроверсия.", "Реакцияның кейінгі әсері.", "Температура.", "Реактивтілік.", "Эргиялық."], ["В.Д. Небылицын бойынша эмоционалдылықтың негізгі сипаттамасы.:", "Әсерленгіштік.", "Импульсивтілік.", "Реактивтілік.", "Еркіндік.", "Пластикалық."], ["В.С. Мерлин бойынша темперамент қасиеті:", "Эмоциялық қозғыштық.", "Көңіл-күй.", "Еркіндік.", "Іске қосу.", "Психотизм."], ["Дифференциалды психологияның іргелі мәселесі (В.Штерн бойынша):", "Жеке адамдар мен топтардың өміріндегі психологиялық айырмашылықтар.", "Жеке мағына.", "Мидың жұмыс істеу заңдылықтары.", "Еңбекті ғылыми ұйымдастыру принциптері.", "Дүниенің бейнесі."], ["Индивид – бұл....:", "Тіршіліктің дамуының ерте сатыларында пайда болатын биологиялық эволюцияның нәтижесі.", "Адамның қоғамдық-тарихи және онтогенетикалық дамуының біршама кеш нәтижесі.", "Фенотиптің көрсеткіші.", "Қоғамдық-тарихи категория.", "Биологиялық тіршілік иесі."], ["Адам өмірінде психиканың негізгі құрылымының қалыптасу процесі қалай аталады:", "Онтогенез", "Антропогенез.", "Социогенез.", "Дизонтогенез.", "Онтогенез."], ["Ұзақ уақыт бойы тітіркендіргіштің күшіне жүйке талшықтарының тұрақтылық деңгейі, төтеп бере алу қасиеті қалай аталады:", "жүйке жүйесінің күші", "жүйке жүйесінің қозғалғыштығы", "жүйке жүйесінің тепе-теңдігі", "жүйке жүйесінің шарттылығы", "жүйке жүйесінің артықшылығы"], ["Индивидуалдылықтың нейрофизиологиялық ұйымдасу заңдылықтарын және осы заңдылықтардың адамның психикалық әрекетіне әсерін зерттейтін дербес білім саласы.:", "Дифференциалды психофизиология", "Дифференциалды психология", "Салыстырмалы психология", "Индивидуалды айырмашылықтар психологиясы", "Дифференциалды математикалық талдау"], ["Дифференциалды психофизиология терминін енгізген:", "В.Д.Небылицын.", "Е. Стир.", "Г. Хемфри.", "Ж.Ж. Руссо.", "В.С. Мерлин."], ["Эндоморфты дене бітімі:", "Майлы ұлпалар мөлшерден артық", "Жүйке жүйесі жақсы дамыған", "Сүйек пен бұлшықет басым", "Бойы ұзын болып келеді", "Дене бітімі тік бұрышты"], ["Эктоморфты дене бітімі:", "Бойы ұзын болып келеді", "Дене бітімі ауыр болады", "Сүйек пен бұлшықет басым болады", "Асқорыту мүшесінің шектен тыс дамуы", "Дене бітімі тікбұрышты болады"], ["Дүние заттары мен құбылыстары әсерінен сезім мүшелерімізде алғашқы туындайтын психикалық құбылыс:", "тітіркену", "сезім", "қозу", "тежелу", "сөну"], ["У. Шелдон бойынша висцеротоникке  тән:", "Әлеуметтік байланысқа құштарлықтың басым болуы", "Оңашалануға және жалғыздыққа бейімділік", "Жігерлілік пен қуаттылық", "Тұрақтылыққа бейім болу", "Рефлексияға бейімділік байқалады"], ["Мезоморфты дене бітіміне тән:", "Сүйекпен бұлшықет басымдылығы тән", "Асқорыту мүшесінің шектен тыс дамуы", "Майлы ұлпалар мөлшерден артық болады", "Бойы ұзын болып келеді", "Жұмсақ дөнестік басым болады"], ["Эндоморфты дене бітіміне тән:", "Дене бітімі ауыр болады", "Асқорыту мүшесінің шектен тыс дамуы", "Сүйектерінің ұзындығы байқалады", "Сүйек пен бұлшықет басым", "Дене бітімі тікбұрышты келеді"], ["Дифференциалды психологияда «ағза» ұғымы келесі белгілермен байланысты:", "Дене құрылысының спецификасы", "Кәсіби жеке ерекшеліктер", "Тұлғаның психикалық қасиеттері", "Тұлғаның психикалық күйлері", "Тұлғаның танымдық қасиеттері"], ["Атлетиктің дене бітіміне тән:", "Бұлшық етті шымыр болу", "Қарыны үлкен", "Шектен тыс семіздік", "Иығы тар", "Денесінің пішіні жоқ"], ["Дене бітіміне факторлы талдауды қолданған:", "Барт", "Кардинер", "Хсю", "Толмен", "Тэшфел"], ["Темпераменттің конституционалды теориясының өкілдерінің бірі:", "Сиго", "Выготский", "Гиппократ", "Леонтьев", "Лазурский"], ["Лептосоматик типіне тән белгі:", "Нәзіктік", "Бойы қысқа", "Шектен тыс семіз", "Дене бітімі деформацияланған", "Майлы қабаттары аса көп"], ["Шизотимиктің ерекшелігі:", "Абстракцияға бейім", "Тез тіл табыса біледі", "Коммуникативті дағдылар", "Деформацияланған", "Дене бітімі пикникті болады"], ["Пикниктің белгісі:", "Шектен тыс семіздік", "Нәзік", "Қарыны жоқ", "Деформацияланған", "Басы кішкентай болады"], ["Циклотимикке тән:", "Мінез акцентуациясы тән", "Тұйықтық", "Коммуникативті дағдылар", "Деформацияланған", "Абстракцияға бейімділік"], ["Атлетиктің дене бітімі:", "Бұлшық етті, шымыр", "Иығы тар болады", "Қарыны үлкен", "Шектен тыс семіз, артық салмақ", "Денесінің пішіні жоқ"], ["Гендер:", "Әлеуметтік жыныс", "Жыныспен байланысты нышандар", "Жыныстық ерекшеліктер анатомиясы", "Ерлер мен әйелдердің биологиялық сипаты", "Жыныстардың анатомиялық ерекшеліктері"], ["Бұқаралық санада әйелдерді ерлерден ажырататын психофизиологиялық мінездемелер:", "Эмоционалдылық", "Өзіне өзі сенімділік", "Агрессивтілік", "Үстемдік ету", "Тәуелсіздік"], ["Е.Дуван бойынша жыныстық идентификация аспектілері:", "Әлеуметтік схема", "Жыныстық рөлдер", "Физиологиялық", "Сексуалды", "Тұлғалық"], ["В.Г. Каган бойынша жыныстық біртектілену деңгейлері:", "Базалық жыныстық иденттілік", "Әлеуметтік бағдар", "Бейне және идеал", "Базалық әлеуметтік иденттілік", "Әлеуметтік иденттілік"], ["Л. Колберг бойынша константты жыныстық идентификация мына жастан қалыптасады:", "Жеті жастан", "Бір жасқа дейін", "Сегіз жастан", "Тоғыз жастан", "Он жастан"], ["Дарындылықты меңгеру әдісі:", "Биографиялық әдіс", "Қажеттілік", "Биологиялық әдіс", "Билатералды қасиеттер", "Жеке даралық субстанция"], ["Интерпретация дегеніміз не:", "Алынған нәтижелерді статистикалық түрде өңдеу және талдау", "Нәтижелерге психологиялық сипаттама беру", "Сандық көрсеткіштер", "Эмпирикалық мәліметтерге сәйкес, обьектінің теориялық сипатын ашу", "Нәтижелерге теориялық сипаттама беру"], ["В.М. Русалов бойынша темперамент қасиеті:", "Эмоциялық сезімталдық.", "Көңіл-күй.", "Психотизм.", "Интроверсия.", "Невротизм."], ["Гендірлік идентификация аналогиясы:", "Жыныстық.", "Жастық.", "Нәсілдік.", "Тұлғалық.", "Ұлттық."], ["Адамның ішкі дүниесінің мәнін білдіретін психологиядағы категория қалай аталады:", "Субъективтілік;", "Объективтілік;", "Өзіндік сана;", "Дарындылық.", "Рухтылық."], ["Интроверттердің ерекшеліктерінің бірі:", "Ішкі әлемге бағытталу", "Баяу", "Ашық", "Сараңдық", "Сыпайы"], ["Соматотиптеу жүйесінің авторы:", "Шелдон.", "Кречмер.", "Сиго.", "Гипократ.", "Демокрит."], ["Монозиготикалық (МЗ) және дизиготикалық (ДЗ) егіздер жұп ішілік ұқсастықты салыстыруға негізделген зерттеу әдісі болып табылады:", "Егіздер әдісі.", "Эксперимент.", "Бақылау.", "Жұптарды салыстыру.", "Тестілеу."], ["Дифференциалды психологияның жеке ілім болып қалыптасуының алғышарттарының біріне не жатады:", "Математикалық статикалық анализ әдісінің қолданылуы", "Бақылау әдісінің қолданылуы", "Қолданбалы психологияның кең тарауы", "Себепсалдарлық заңдардың құрылуы жатады", "Әдіснамалық негіздердің пайда болуы"], ["Жүйке процестерін тоқтату қозудың тежелу арқылы өзгеруі және қозу арқылы тежелуі жылдамдықты сипаттайтын, пайда болу жылдамдығымен байланысты жүйке жүйесінің қасиеті болып табылады:", "Қозғалғыштығы.", "Күші.", "Эмоционалдылығы.", "Динамикалылығы.", "Жылдамдығы."], ["Бұл адамның өмірде жиі кездесетін қасиеттер синдромдарын құрайды және кейбір психологиялық ерекшеліктерінің тенденциясын білдіреді:", "Психологиялық типтер.", "Психологиялық бағыттар.", "Психологиялық санаттар.", "Психологиялық теориялар.", "Психологиялық  тұлғалар."], ["Дене бітімі түрлерінің айырмашылығына негізделген психологиялық типологияны жасады:", "Э. Кречмер.", "В.Штерн.", "А.Р. Лурия.", "Гиппократ.", "Гераклит."], ["Психогенетиканың негізін салушы:", "Ф. Гальтон.", "Э. Кречмер.", "В.Штерн.", "А.Р. Лурия.", "Гиппократ."], ["Жеке адамдар арасындағы және адамдар топтары арасындағы айырмашылықтардың себептері мен салдарын,  олардың арасындағы психологиялық айырмашылықтарды зерттейтін психологияның жеке саласы:", "Дифференциалды психология.", "Жалпы психология.", "Даму психологиясы.", "Медициналық психология.", "Арнайы психология."], ["Индивидуалды айырмашылықтар кімге тән:", "барлық психологиялық қасиеттерге.", "барлық танымдық процесстерге.", "барлық психикалық күйлерге.", "полигендік.", "нейрогендік."], ["В.Шелдонның пікірінше, эндоморфта:", "Салыстырмалы түрде әлсіз дене бітімі.", "Нәзік және жұқа организм.", "Тегіс кеуде.", "Жақсы дамыған бұлшықет жүйесі.", "Жіңішке, күшті дене."], ["Қай ғалымның еңбегінде адамның жүйке жүйесінің жалпы және жеке қасиеттері туралы көрсетілген:", "Б.М. Теплов.", "Е. Стир.", "Г. Хемфри.", "Ж.Ж. Руссо.", "В.С. Мерлин."], ["Психологиялық эксперименттің әлеуметтік-психологиялық аспектісін алғаш рет кім көрсеткен:", "С.Розенцвейг", "Р.Розенталь", "Р.Зайонц", "М.Т.Орн", "В.Вундт"], ["Егіздік зерттеуді жүргізудің міндетті шарты бір мәнді болып табылады:", "зиготалық.", "тітіркенушілік.", "рецепторлық.", "импульсивтік.", "анализаторлық."], ["Ресей психологиясында қабілеттер мәселесіне арналған алғашқы зерттеулердің авторы:", "Н.С. Лейтес.", "Е. Стир.", "Б.Г. Ананьев.", "В.С. Мерлин.", "И.П. Павлов."], ["Ең алғышқы математикалық статистикалық әдісті ашып, дифференциалды психологияның ғалымдарына тиімді әдісті ұсынған автор:", "Фишер.", "Бине.", "Штерн.", "Фрейд.", "Ананьев."], ["Индивид ұғымының анықтамасын көрсетіңіз:", "Адамзаттың дамуының ерте сатыларында пайда болатын биологиялық эволюцияның нәтижесі.", "Адамның қоғамдық-тарихи және онтогенетикалық дамуының біршама кеш нәтижесі.", "Филогенетикалық тұрғыда дамушы адам.", "Қоғамдық-тарихи категория.", "Сүт коректілер класына жататын биологиялық тіршілік иесі."], ["Туыстарының ұқсастық дәрежесін өлшеу мәселесімен жұмыс істей отырып, Гальтон мынаны енгізді:", "корреляция коэффициенті.", "жүріс-тұрыстың заңдылығы.", "жыныстық айырмашылықтар.", "қабілеттер заңдылығы.", "Мінез бен бейімділік."], ["Екі негізгі экстраверттік және интроверт типті ажырататын типологияның авторы:", "К.Г. Юнг.", "Н.С. Лейтес.", "И.В. Боев.", "З. Фрейд.", "Б.Г. Ананьев"], ["Адамның жүйке орталықтары немесе жұмыс органдарының белсенділігінің кешігуіне әкелетін белсенді, ажырамас процесс:", "Тежелу", "Қозу", "Бірегейлілік", "Тұрақтылық", "Менталдылық"], ["И.П. Павлов бойынша адамның ОЖЖ спецификалық белгілері қай түрге тән:", "Көркемдік түрі.", "Апатетикалық тип.", "Тәуелділік түрі.", "Жүйке түрі.", "Аморфты түрі."], ["Қабілеттердің, әсіресе арнайы қабілеттердің дамуының жоғары деңгейі болып табылады:", "Талант", "Нышан", "Арнайы қабілет", "Жалпы қабілет", "Дағды"], ["В.М.Русалов бойынша жүйке процестерінің ерекшелігінің бірі:", "біртұтастық.", "қозу.", "тепе-теңдік.", "тежелу.", "динамикалылық."], ["Психикалық әрекет пен мінез-құлық динамикасының әртүрлі аспектілерін сипаттайтын, жеке тұлғаның тұрақты қасиеттерінің біріне жатады:", "Темперамент", "Эмоция", "Түйсіну", "Ойлау", "Ес"], ["Табысқа жетудің шарты болып табылатын тұлғаның жеке психологиялық ерекшеліктері бірі және кейбір өнімді әрекетті орындаудың негізіне жатады:", "Қабілет", "Темперамент", "Мінез", "Дағды", "Дарындылық"], ["Инерция, импульсивтілік бұл:", "жүріс тұрыстың көрінісі", "даралық ерекшелік", "тұлғалық қасиет", "жүре пайда болады", "тұрақсыз жеке мінездеме"], ["Лабилділік, динамизм, ұтқырлық, эмоционалдылық бұл:", "Жүйке жүйесінің қасиеттері", "Мінез бітістері", "Ырықсыз ойлау", "Ырықты ойлау", "Менталды тәжірибе"], ["Жүйке жүйесі қасиеттерінің ең толық құрылымын ұсынған автор:", "В.Д. Небылицын", "К.Г.Юнг.", "Н.С. Лейтес.", "В.Штерн", "З.Фрейд."], ["Интеллект индексін IQ анықтауды ұсынған зерттеуші:", "Бине", "К.Г.Юнг.", "Н.С. Лейтес.", "И.В. Боев", "Гиппократ"], ["Жүйке процесстерін тоқтату қозудың тежелу арқылы өзгеруі және қозу арқылы тежелуі жылдамдықты сипаттайтын, пайда болу жылдамдығымен байланысты жүйке жүйесінің қасиетінің атауы:", "Қозғалғыштығы.", "Тепе-теңдігі.", "Эмоционалдылығы.", "Динамикалылығы.", "Икемділігі."]];
+
+const STORE='diff_quiz_v1'
+const AUTO_MS=1600
+let player='',selMode='all',queue=[],qIdx=0,score=0,answered=0,wrongIds=new Set(),autoTm=null
+
+function ini(n){return n.trim().split(/\s+/).map(w=>w[0]||'').join('').toUpperCase().slice(0,2)||'🌸'}
+function sh(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=0|Math.random()*(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+// ── STORAGE ──
+function loadData(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch{return{}}}
+function saveData(d){localStorage.setItem(STORE,JSON.stringify(d))}
+function getPlayerData(name){const d=loadData();return d[name]||{best:0,last:0,attempts:0,wrongIds:[]}}
+function setPlayerData(name,dat){const d=loadData();d[name]=dat;saveData(d)}
+
+function selectMode(m){
+  selMode=m
+  document.getElementById('m-all').classList.toggle('on',m==='all')
+  document.getElementById('m-25').classList.toggle('on',m==='25')
+  document.getElementById('m-err').classList.toggle('on',m==='err')
+}
+
+function updateHomeStats(){
+  const n=document.getElementById('name-inp').value.trim()
+  if(!n)return
+  const pd=getPlayerData(n)
+  const wi=pd.wrongIds||[]
+  document.getElementById('err-count-lbl').textContent=wi.length+' қате'
+  if(pd.attempts>0){
+    document.getElementById('stats-pills').style.display='grid'
+    document.getElementById('sp-best').textContent=pd.best+'%'
+    document.getElementById('sp-attempts').textContent=pd.attempts
+  }
+}
+
+document.getElementById('name-inp').addEventListener('input',updateHomeStats)
+
+function startQuiz(){
+  const n=document.getElementById('name-inp').value.trim()
+  if(!n){document.getElementById('name-inp').focus();document.getElementById('name-inp').style.borderColor='var(--red)';setTimeout(()=>document.getElementById('name-inp').style.borderColor='',1000);return}
+  player=n
+  document.getElementById('q-avi').textContent=ini(n)
+  document.getElementById('q-pname').textContent=n
+
+  const pd=getPlayerData(n)
+  wrongIds=new Set(pd.wrongIds||[])
+
+  if(selMode==='err'){
+    if(wrongIds.size===0){alert('Қате жоқ! Ешбір қате жоқ 🎉');return}
+    document.getElementById('q-mode-badge').textContent='🔥 Қателер'
+    queue=sh([...wrongIds].map(i=>{const r=QUESTIONS[i];return{_id:i,q:r[0],correct:r[1],opts:sh([r[1],...r.slice(2)])}}))
+  } else if(selMode==='25'){
+    document.getElementById('q-mode-badge').textContent='⚡ 25 рандом'
+    queue=sh(QUESTIONS.map((r,i)=>({_id:i,q:r[0],correct:r[1],opts:sh([r[1],...r.slice(2)])}))).slice(0,25)
+  } else {
+    document.getElementById('q-mode-badge').textContent='🎯 Барлығы'
+    queue=sh(QUESTIONS.map((r,i)=>({_id:i,q:r[0],correct:r[1],opts:sh([r[1],...r.slice(2)])})))
+  }
+
+  qIdx=0;score=0;answered=0
+  show('quiz-page')
+  showQ()
+}
+
+function showQ(){
+  clearTimeout(autoTm)
+  if(qIdx>=queue.length){endQuiz();return}
+  const item=queue[qIdx],total=queue.length,pct=Math.round(qIdx/total*100)
+  document.getElementById('q-num-lbl').textContent='Сұрақ '+(qIdx+1)
+  document.getElementById('q-text').textContent=item.q
+  document.getElementById('q-counter').textContent=(qIdx+1)+' / '+total
+  document.getElementById('prog-fill').style.width=pct+'%'
+  document.getElementById('q-score-txt').textContent=score+' / '+answered
+  document.getElementById('fb').textContent=''
+  document.getElementById('fb').className='fb-row'
+  const tt=document.getElementById('timer-track')
+  tt.classList.remove('vis')
+  const tb=document.getElementById('timer-bar')
+  tb.classList.remove('run')
+  tb.style.width='100%'
+
+  const opts=document.getElementById('opts')
+  opts.innerHTML=''
+  item.opts.forEach(o=>{
+    const b=document.createElement('button')
+    b.className='opt';b.textContent=o
+    b.onclick=()=>answerQ(o,item,b)
+    opts.appendChild(b)
+  })
+}
+
+function answerQ(chosen,item,btn){
+  clearTimeout(autoTm)
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true)
+  answered++
+  const fb=document.getElementById('fb')
+  if(chosen===item.correct){
+    btn.classList.add('correct')
+    score++
+    wrongIds.delete(item._id)
+    fb.innerHTML='✅ Дұрыс!'
+    fb.className='fb-row ok'
+  } else {
+    btn.classList.add('wrong')
+    wrongIds.add(item._id)
+    document.querySelectorAll('.opt').forEach(b=>{if(b.textContent===item.correct)b.classList.add('correct')})
+    fb.innerHTML='❌ '+item.correct
+    fb.className='fb-row no'
+  }
+  document.getElementById('q-score-txt').textContent=score+' / '+answered
+
+  const tt=document.getElementById('timer-track'),tb=document.getElementById('timer-bar')
+  tt.classList.add('vis')
+  tb.classList.remove('run')
+  tb.style.width='100%'
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    tb.style.transition='width '+AUTO_MS+'ms linear'
+    tb.classList.add('run')
+    tb.style.width='0%'
+  }))
+  autoTm=setTimeout(()=>{qIdx++;showQ()},AUTO_MS)
+}
+
+function endQuiz(){
+  clearTimeout(autoTm)
+  const total=answered||1,pct=Math.round(score/total*100)
+
+  // Update persistent wrong ids
+  const pd=getPlayerData(player)
+  const prevWrong=new Set(pd.wrongIds||[])
+  wrongIds.forEach(id=>prevWrong.add(id))
+  queue.forEach(item=>{if(!wrongIds.has(item._id))prevWrong.delete(item._id)})
+
+  setPlayerData(player,{best:Math.max(pd.best,pct),last:pct,attempts:pd.attempts+1,wrongIds:[...prevWrong]})
+
+  const emoji=pct>=85?'🥳':pct>=70?'😊':pct>=50?'😤':'💪'
+  const msg=pct>=85?'Керемет! Сессияға дайынсың! 🌸':pct>=70?'Жақсы! Аздап қайтала 📖':pct>=50?'Болады! Қателерді қайтала 🔥':'Жалғастыр, бәрі болады! ✨'
+  document.getElementById('res-emoji').textContent=emoji
+  document.getElementById('res-pct').textContent=pct+'%'
+  document.getElementById('res-score-txt').textContent=score+' / '+total+' дұрыс'
+  document.getElementById('res-msg').textContent=msg
+  document.getElementById('res-err-cnt').textContent=[...prevWrong].length
+  show('result-page')
+  updateHomeStats()
+}
+
+function retry(){wrongIds=new Set();startQuiz()}
+function doErrors(){selMode='err';startQuiz()}
+function quitQuiz(){clearTimeout(autoTm);goHome()}
+function goHome(){show('home-page');updateHomeStats()}
+
+// ── LEADERBOARD ──
+let lbSort='best'
+function showLb(){renderLb('best');show('lb-page')}
+function lbBack(){if(player)show('home-page');else show('home-page')}
+
+function renderLb(sort){
+  lbSort=sort
+  document.querySelectorAll('.lb-tab').forEach((t,i)=>t.classList.toggle('on',['best','last','attempts'][i]===sort))
+  const d=loadData()
+  let entries=Object.entries(d).map(([name,v])=>({name,...v}))
+  if(sort==='attempts')entries.sort((a,b)=>b.attempts-a.attempts)
+  else entries.sort((a,b)=>b[sort]-a[sort])
+  const list=document.getElementById('lb-list')
+  if(!entries.length){list.innerHTML='<div class="empty">Әлі ешкім өтпеді 🌸</div>';return}
+  list.innerHTML=''
+  entries.forEach((e,i)=>{
+    const rc=i===0?'g':i===1?'s':i===2?'b':''
+    const val=sort==='attempts'?e.attempts+' рет':e[sort]+'%'
+    const sub=sort==='attempts'?'үздік '+e.best+'%':sort==='best'?e.attempts+' рет':'үздік '+e.best+'%'
+    const isMe=e.name===player
+    const row=document.createElement('div')
+    row.className='lb-row'+(isMe?' me':'')
+    row.innerHTML=`<div class="lb-rank ${rc}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div><div><div class="lb-nm">${e.name}${isMe?' 👈':''}</div><div class="lb-sub">${sub}</div></div><div class="lb-val">${val}</div>`
+    list.appendChild(row)
+  })
+}
+
+document.getElementById('name-inp').addEventListener('keydown',e=>{if(e.key==='Enter')startQuiz()})
+updateHomeStats()
+</script>
+</body>
+</html>
